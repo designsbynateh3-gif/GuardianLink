@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        HONEST NOTE: Android's network-security-config domain-config only accepts literal
+        hostnames/IPs, not CIDR ranges - so we can't restrict cleartext to "any local IP" at
+        this layer. The real protection here is app-level: PairingActivity only ever stores
+        and connects to an IP address the parent typed in during pairing on their own WiFi,
+        and every request after that requires the paired auth token (see ApiClient.kt). This
+        base config just allows cleartext at all, since the API server itself has no TLS cert
+        (it's a LAN-only service, not internet-facing).
+    -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

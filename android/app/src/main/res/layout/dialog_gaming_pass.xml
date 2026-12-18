@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="6dp">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPass30"
+        style="@style/GuardianButton.Surface"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="30 Minutes" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPass1h"
+        style="@style/GuardianButton.Surface"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1 Hour"
+        android:layout_marginTop="10dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPass2h"
+        style="@style/GuardianButton.Surface"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="2 Hours"
+        android:layout_marginTop="10dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPassRevoke"
+        style="@style/GuardianButton.Danger"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Revoke Gaming Pass"
+        android:layout_marginTop="12dp"
+        android:visibility="gone" />
+</LinearLayout>

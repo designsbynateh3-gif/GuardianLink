@@ -1,0 +1,23 @@
+=== GuardianLink Startup Test ===
+Time: 8/21/2026 6:21:49 AM
+Primary folder: C:\ProgramData\GuardianLink
+  CreateDirectory: OK
+DB path: C:\ProgramData\GuardianLink\guardianlink.db
+DB exists: True
+  SQLite Open: OK
+  Tables found: Settings, Schedules, sqlite_sequence, BlockedSites, AppRules, ActivityLog, ParentDevices, ViolationState, YouTubeRules, CategoryRules, ProfanityTerms, Alerts, AccessRequests, ScreenTime
+  Settings table exists: True
+  Password configured: False
+AppDomain.BaseDirectory: D:\JOSH PROJECT\GuardianLink\windows\GuardianLink.Test\bin\Debug\net8.0-windows\
+Icon exists: False
+--- Full startup sequence test ---
+1. Database.EnsureCreated...
+   OK
+2. PasswordManager.IsConfigured...
+   Result: False
+3. AppRuleRepository.SeedDefaults...
+   OK
+4. HostsFileBlocker.Reapply...
+   Hosts path: C:\WINDOWS\system32\drivers\etc\hosts
+   Hosts exists: True
+=== ALL TESTS PASSED ===

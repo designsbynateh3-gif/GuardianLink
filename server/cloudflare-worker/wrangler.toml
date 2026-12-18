@@ -1,0 +1,14 @@
+name = "guardianlink-relay"
+main = "worker.js"
+compatibility_date = "2024-09-01"
+account_id = "4b63317034d4b7eca02c4a9166db2aef"
+
+# The relay needs every WebSocket to meet in one place to route frames, so a single Durable
+# Object instance (key "global") holds the agent/controller maps — same model as the .NET relay.
+[[durable_objects.bindings]]
+name = "RELAY"
+class_name = "Relay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Relay"]

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Alert push (self-hosted): notifications on Android 13+, reboot restart, foreground service. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application
+        android:allowBackup="false"
+        android:label="GuardianLink Gold"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.GuardianLink"
+        android:usesCleartextTraffic="true">
+        <!--
+            usesCleartextTraffic is true because this app talks to the paired Windows computer
+            over plain HTTP on the *local* network. Remote (different-Wi-Fi) access goes through
+            the GuardianLink Gold relay over wss:// WebSocket with end-to-end encryption, so it
+            never relies on cleartext (see network_security_config.xml for the LAN-only rules).
+        -->
+
+        <meta-data
+            android:name="android.security.net.config"
+            android:resource="@xml/network_security_config" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".PairingActivity" android:exported="false" />
+        <activity android:name=".DashboardActivity" android:exported="false" />
+        <activity android:name=".ComputersActivity" android:exported="false" />
+        <activity android:name=".ActivityLogActivity" android:exported="false" />
+        <activity android:name=".RulesActivity" android:exported="false" />
+        <activity android:name=".QRScannerActivity" android:exported="false" />
+        <activity android:name=".AlertsActivity" android:exported="false" />
+        <activity android:name=".ScreenTimeActivity" android:exported="false" />
+        <activity android:name=".TaskManagerActivity" android:exported="false" />
+        <activity android:name=".MessagesActivity" android:exported="false" />
+        <activity android:name=".VoiceActivity" android:exported="false" />
+        <activity android:name=".ScreenshotsActivity" android:exported="false" />
+        <activity android:name=".BrowserHistoryActivity" android:exported="false" />
+        <activity android:name=".ChatHistoryActivity" android:exported="false" />
+        <activity android:name=".VideoCallActivity" android:exported="false" />
+        <activity android:name=".LiveScreenActivity" android:exported="false" />
+        <activity android:name=".FilesActivity" android:exported="false" />
+        <activity android:name=".DevicesActivity" android:exported="false" />
+        <activity android:name=".SearchesActivity" android:exported="false" />
+        <activity android:name=".DeviceAccessActivity" android:exported="false" />
+        <activity android:name=".NetworkActivityActivity" android:exported="false" />
+        <activity android:name=".SummaryActivity" android:exported="false" />
+        <activity android:name=".AccessRequestsActivity" android:exported="false" />
+
+        <!--
+            Self-hosted alert push: a dataSync foreground service that polls every paired computer
+            for new alerts and posts system notifications. dataSync may be started from
+            BOOT_COMPLETED while targetSdk is 34 (the Android 15 restriction doesn't apply yet).
+        -->
+        <service
+            android:name=".AlertPushService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>

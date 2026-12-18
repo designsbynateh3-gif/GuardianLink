@@ -1,0 +1,45 @@
+# Build outputs
+android/.gradle/
+android/build/
+android/app/build/
+windows/**/bin/
+windows/**/obj/
+windows/publish/
+windows/installer/Updates/
+
+# Machine-specific SDK path
+android/local.properties
+
+# Logs
+*.log
+
+# OS junk
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.user
+
+# Secrets - never commit
+.env
+.env.local
+*keys*.json
+*gateways*.json
+*.bak*
+settings.json
+personality.json
+pet_command.txt
+# Large build artifacts and installers (keep out of git; GitHub rejects files over 100 MB)
+*.exe
+*.zip
+*.msi
+*.apk
+GuardianLink-v2.3.0-dist/
+windows/installer/Output/
+windows/**/publish/
+server/**/bin/
+server/**/obj/
+server/publish/
+*.pdb

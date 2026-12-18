@@ -1,0 +1,57 @@
+<resources>
+    <!-- Primary Brand — GuardianLink Gold (premium gold, replaces legacy blue) -->
+    <color name="guardian_primary">#E3B341</color>
+    <color name="guardian_primary_dark">#B78A20</color>
+    <color name="guardian_primary_light">#FAD67A</color>
+    <color name="guardian_accent">#00D68F</color>
+    <color name="guardian_accent_dark">#00B377</color>
+
+    <!-- Dark Surfaces -->
+    <color name="surface_dark">#0F1123</color>
+    <color name="surface_card">#1A1D35</color>
+    <color name="surface_elevated">#232748</color>
+    <color name="surface_input">#2A2E52</color>
+    <color name="surface_highlight">#303662</color>
+    <color name="shadow_deep">#5A000014</color>
+
+    <!-- Text -->
+    <color name="text_primary">#F0F2FF</color>
+    <color name="text_secondary">#9BA3C7</color>
+    <!-- #8A92B8 (was #5E6589): hints/captions were too dim on the dark surfaces to read. -->
+    <color name="text_hint">#8A92B8</color>
+    <color name="text_on_gradient">#FFFFFF</color>
+
+    <!-- Status -->
+    <color name="status_online">#00D68F</color>
+    <color name="status_offline">#FF6B6B</color>
+    <color name="status_warning">#FFBE4F</color>
+    <color name="status_restricted">#FF7B54</color>
+    <color name="success_glow">#1C00D68F</color>
+    <color name="warning_amber">#FFBE4F</color>
+
+    <!-- Task manager memory highlights -->
+    <color name="memory_high_bg">#33FFBE4F</color>
+    <color name="memory_high_text">#FFBE4F</color>
+    <color name="memory_critical_bg">#33FF6B6B</color>
+    <color name="memory_critical_text">#FF6B6B</color>
+
+    <!-- Gradients (used as solid fallbacks) - gold cascade -->
+    <color name="gradient_start">#FAD67A</color>
+    <color name="gradient_mid">#E3B341</color>
+    <color name="gradient_end">#B78A20</color>
+    <color name="gradient_accent_start">#00D68F</color>
+    <color name="gradient_accent_end">#00B4D8</color>
+
+    <!-- Buttons -->
+    <color name="button_primary">#E3B341</color>
+    <color name="button_danger">#FF6B6B</color>
+    <color name="button_surface">#2A2E52</color>
+
+    <!-- Divider -->
+    <color name="divider">#2A2E52</color>
+    <color name="divider_soft">#1E2A2E52</color>
+
+    <!-- Ripple -->
+    <color name="ripple_light">#33E3B341</color>
+    <color name="ripple_accent">#2000D68F</color>
+</resources>

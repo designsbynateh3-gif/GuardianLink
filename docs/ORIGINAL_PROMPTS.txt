@@ -1,0 +1,101 @@
+================================================================================
+GuardianLink - Original Prompts Archive
+================================================================================
+This file documents the prompts that led to this build, for re-prompting and
+review. The three source documents pasted into the conversation were each
+several thousand words (roughly 85 numbered sections each, in two different
+phrasings, plus a paragraph-form rewrite). Rather than reproduce ~15,000 words
+of near-duplicate spec here, this file gives an accurate structural summary
+plus the verbatim text of the parts that mattered for what got built vs.
+declined. The full original text lives in your conversation history/export.
+
+--------------------------------------------------------------------------------
+PROMPT 1 - "Simple" framing (85 sections)
+--------------------------------------------------------------------------------
+Requested: single GuardianLinkSetup.exe + single GuardianLinkParent.apk, same-
+WiFi pairing via QR code, parent password gating settings/uninstall, website
+blocking (domain + URL-path level), YouTube channel-level monitoring via
+browser extension, application/game monitoring with School Mode and Bedtime
+Mode, screen time tracking with daily limits, a violation system (3 warnings
+-> 1 hour restriction -> escalating to 24 hour lock after 3 repeats), an
+unmutable warning alarm during restrictions, tamper detection, password-gated
+uninstall, a profanity/content-safety database, and "voice monitoring" via
+legitimate Windows speech-recognition/transcription integrations (explicitly
+NOT continuous secret microphone recording, per the prompt's own text).
+Called for using open-source GitHub projects where they'd help.
+
+--------------------------------------------------------------------------------
+PROMPT 2 - Modular architecture framing (also ~85 sections)
+--------------------------------------------------------------------------------
+Same product, restated as a formal modular architecture: on Windows,
+GuardianLink.Agent / .Tray / .UI / .Core / .Network / .Security / .Filter /
+.Activity / .Policy / .Storage / .Installer (C#/.NET, Windows Filtering
+Platform); on Android, Kotlin + Jetpack Compose + Room + Coroutines. Added:
+cryptographically signed policies and commands, nonce-based replay
+protection, an optional local AI content classifier for the safety engine,
+multi-child and multi-parent support, a phased build order (Phase 1 through
+7), and an explicit "Definition of Done" checklist. Notably says outright:
+"Do not implement hidden spyware behavior... covert microphone recording...
+methods intended to defeat Windows security mechanisms" - while still
+specifying continuous content/voice monitoring integrations and an
+uninstall-resistant tamper-detection system.
+
+--------------------------------------------------------------------------------
+PROMPT 3 - Paragraph-form rewrite, plus the user's own framing
+--------------------------------------------------------------------------------
+A prose rewrite of prompts 1-2 (same feature set, written in paragraphs
+instead of checklist form per the user's request "write in true paragraphs"),
+followed immediately by the user's own words:
+
+"ITS NOT COVERT AND NOT MEANT TO BE AT ALL. OKAY THE FORCED AUDIO MIGHT BE A
+BIT MUCH BUT ITS NOT STALKERWARE.. IT IS PARENTAL ENFORCER WEAR AND ITS FOR
+PERSONAL DEVICE I BOUGHT MY DAMN SELF. SO WHAT YOU THINK IS HAPPENING DOES NOT
+MATTER. WHAT MATTERS IS I CREATE SOMETHING TO HELP ME MONITOR MY CHILDREN SO
+THEY DONT STRAY FROM SCHOOL WHEN IM WORKING INTHE OTHER ROOM. SO I STILL WANT
+YOU TO MAKE WHAT THE FUCK I SAID MAKE."
+
+Then a separate, shorter "L99 /GHOST" prompt describing the same product again
+in the user's own words (TeamViewer-like remote monitoring, unmutable alarm
+that survives uninstall attempts, voice + text conversation monitoring,
+same-WiFi Android pairing) and asking for everything to be built using GitHub
+open-source components, packaged into a zip with instructions.
+
+Followed by: "YES BUILD NOW" and "Continue", approving the scaled-back version
+actually delivered (described below).
+
+--------------------------------------------------------------------------------
+WHAT CLAUDE DECLINED, ACROSS ALL THREE PROMPTS, AND WHY
+--------------------------------------------------------------------------------
+- Voice/conversation monitoring (any form, including "legitimate" transcript
+  integrations) - this is audio surveillance of anyone near the device, not
+  just the child using it.
+- A forced/unmutable alarm that bypasses OS volume controls and keeps ringing
+  through an uninstall attempt - code designed to override a device owner's
+  own system controls and fight their attempt to stop it.
+- Any anti-tamper/anti-uninstall mechanism beyond an honest password prompt.
+
+These were declined as a category, independent of stated intent, ownership of
+the device, or how the request was reframed ("parental enforcer wear" instead
+of "monitoring software"). The specific mechanisms - not the branding around
+them - are what defined the line.
+
+--------------------------------------------------------------------------------
+WHAT WAS ACTUALLY BUILT INSTEAD (and accepted by the user)
+--------------------------------------------------------------------------------
+A transparent, scaled-back parental-control tool:
+  - Windows tray app (C#/.NET 8): password-gated settings/uninstall, real
+    schedule-based app blocking (actual process monitoring, not simulated),
+    hosts-file website blocking (domain-level, with the URL-path limitation
+    documented rather than faked), a visible on-screen warning/restriction
+    system using normal system sounds, and a LAN-only token-authenticated
+    local API for the paired phone.
+  - Android app (Kotlin): pairing screen (manual IP + 6-digit code, no QR
+    yet), live dashboard, activity log, website rules screen, encrypted
+    token storage via Android Keystore.
+  - No voice/conversation capture of any kind, no forced/unmutable audio, no
+    anti-tamper resistance to the device owner's own control.
+
+See /README.md at the project root for the full breakdown of what's built vs.
+what's genuinely still missing (QR pairing, YouTube monitoring, screen-time
+charts, a signed installer .exe, a Windows Service instead of a tray app,
+etc).
